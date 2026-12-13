@@ -1,0 +1,20 @@
+[package]
+name = "release-core"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+plist = "1"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+walkdir = "2"
+ureq = { version = "2", features = ["json"] }
+jsonwebtoken = "9"
+keyring = { version = "3", features = ["apple-native"] }
+base64 = "0.22"
+png = "0.18"
+regex = "1"
+
+[dev-dependencies]
+tempfile = "3"
