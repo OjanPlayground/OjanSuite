@@ -2,7 +2,7 @@
 name = "ojansuite"
 version.workspace = true
 edition.workspace = true
-description = "OjanSuite — 5-in-1 macOS developer & utility suite"
+description = "OjanSuite — 6-in-1 macOS developer & utility suite"
 
 [lib]
 name = "ojansuite_lib"
@@ -17,6 +17,7 @@ shield-core = { path = "../crates/shield-core" }
 pdf-engine = { path = "../crates/pdf-engine" }
 release-core = { path = "../crates/release-core" }
 workspace-core = { path = "../crates/workspace-core" }
+resource-core = { path = "../crates/resource-core" }
 anyhow = "1"
 percent-encoding = "2"
 serde = { version = "1", features = ["derive"] }

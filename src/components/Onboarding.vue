@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { open } from '@tauri-apps/plugin-dialog'
-import { Trash2, Shield, FileText, Package, GitBranch, Folder } from 'lucide-vue-next'
+import { Activity, Trash2, Shield, FileText, Package, GitBranch, Folder } from 'lucide-vue-next'
 import { useApp, DOT } from '../stores/app'
 import { useWorkspace } from '../stores/workspace'
 import { call } from '../lib/ipc'
@@ -17,6 +17,7 @@ const mods = [
   { n: 'Shield', d: 'Antivirus, privasi, dan brankas', icon: Shield },
   { n: 'PDF', d: 'Lihat, anotasi, tanda tangan, konversi', icon: FileText },
   { n: 'Release', d: 'Katalog .apk, .aab, dan .ipa', icon: Package },
+  { n: 'Resources', d: 'CPU, memori, dan otomatisasi lokal', icon: Activity },
   { n: 'Workspace', d: 'Repo Git dan kesiapan toolchain', icon: GitBranch },
 ]
 

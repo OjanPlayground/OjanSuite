@@ -13,6 +13,8 @@ import ShieldView from './views/ShieldView.vue'
 import PdfView from './modules/pdf/PdfView.vue'
 import ReleaseView from './views/ReleaseView.vue'
 import WorkspaceView from './views/WorkspaceView.vue'
+import { call } from './lib/ipc'
+import ResourcesView from './views/ResourcesView.vue'
 import SettingsView from './views/SettingsView.vue'
 import CommandPalette from './components/CommandPalette.vue'
 import Onboarding from './components/Onboarding.vue'
@@ -24,8 +26,15 @@ const shield = useShield()
 const release = useRelease()
 const ws = useWorkspace()
 
+let menuTimer: number
+async function menuRequest() {
+  if (await call<boolean>('resources_requested').catch(() => false)) app.go('resources')
+}
 onMounted(async () => {
   await app.load()
+  await menuRequest()
+  window.addEventListener('focus', menuRequest)
+  menuTimer = window.setInterval(() => { if (document.hasFocus()) menuRequest() }, 3000)
   cleaner.loadDisk()
   shield.refresh()
   release.load()
@@ -40,10 +49,14 @@ function onKey(e: KeyboardEvent) {
   if (m && e.shiftKey && k === 'd') { e.preventDefault(); app.go('cleaner'); cleaner.scan(); return }
   if (m && e.shiftKey && k === 's') { e.preventDefault(); app.go('shield'); shield.startScan('quick'); return }
   if (e.ctrlKey && e.metaKey && k === 'l') { e.preventDefault(); if (shield.vault?.unlocked) shield.lock(); return }
-  if (m && !e.shiftKey && !e.altKey && e.key >= '1' && e.key <= '6') { e.preventDefault(); app.go(MODULES[+e.key - 1].id); return }
+  if (m && !e.shiftKey && !e.altKey && e.key >= '1' && e.key <= String(MODULES.length)) { e.preventDefault(); app.go(MODULES[+e.key - 1].id); return }
 }
 onMounted(() => window.addEventListener('keydown', onKey))
-onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', onKey)
+  window.removeEventListener('focus', menuRequest)
+  clearInterval(menuTimer)
+})
 
 const nav = (id: View) => ({ cls: 'nv' + (app.view === id ? ' on' : ''), cur: app.view === id ? ('page' as const) : undefined })
 </script>
@@ -97,6 +110,7 @@ const nav = (id: View) => ({ cls: 'nv' + (app.view === id ? ' on' : ''), cur: ap
         <KeepAlive><PdfView v-if="app.view === 'pdf'" /></KeepAlive>
         <ReleaseView v-if="app.view === 'release'" />
         <WorkspaceView v-else-if="app.view === 'workspace'" />
+        <ResourcesView v-else-if="app.view === 'resources'" />
         <SettingsView v-else-if="app.view === 'settings'" />
       </main>
     </div>

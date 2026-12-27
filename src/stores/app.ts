@@ -4,7 +4,7 @@ import { homeDir } from '@tauri-apps/api/path'
 import { call, errMsg } from '../lib/ipc'
 import { clock } from '../lib/format'
 
-export type View = 'home' | 'cleaner' | 'shield' | 'pdf' | 'release' | 'workspace' | 'settings'
+export type View = 'home' | 'cleaner' | 'shield' | 'pdf' | 'release' | 'workspace' | 'resources' | 'settings'
 export const MODULES: { id: View; label: string }[] = [
   { id: 'home', label: 'Home' },
   { id: 'cleaner', label: 'Cleaner' },
@@ -12,6 +12,7 @@ export const MODULES: { id: View; label: string }[] = [
   { id: 'pdf', label: 'PDF' },
   { id: 'release', label: 'Release' },
   { id: 'workspace', label: 'Workspace' },
+  { id: 'resources', label: 'Resources' },
 ]
 
 export type ActKind = 'cleaner' | 'shield' | 'pdf' | 'release' | 'workspace'

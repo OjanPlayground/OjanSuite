@@ -60,7 +60,7 @@ async function pickRoot() {
   if (typeof d === 'string') ws.setRoot(d)
 }
 
-const KEYS = [['Command palette', '⌘K'], ['Pindah modul', '⌘1 – ⌘6'], ['Pengaturan', '⌘,'], ['Smart Disk Scan', '⇧⌘D'], ['Quick Malware Scan', '⇧⌘S'], ['Kunci Brankas', '⌃⌘L'], ['Buka PDF', '⌘O'], ['Undo / Redo di editor PDF', '⌘Z / ⇧⌘Z']]
+const KEYS = [['Command palette', '⌘K'], ['Pindah modul', '⌘1 – ⌘7'], ['Pengaturan', '⌘,'], ['Smart Disk Scan', '⇧⌘D'], ['Quick Malware Scan', '⇧⌘S'], ['Kunci Brankas', '⌃⌘L'], ['Buka PDF', '⌘O'], ['Undo / Redo di editor PDF', '⌘Z / ⇧⌘Z']]
 const line = '1px solid rgba(255,255,255,.06)'
 </script>
 

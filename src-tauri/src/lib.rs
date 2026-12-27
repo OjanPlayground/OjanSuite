@@ -1,8 +1,9 @@
-//! OjanSuite shell: one Tauri v2 app hosting five independent module states.
-//! IPC is namespaced (`cleaner_*`, `shield_*`, `pdf_*`, `release_*`, `workspace_*`, `shared_*`).
+//! OjanSuite shell: one Tauri v2 app hosting six independent module states.
+//! IPC is namespaced (`cleaner_*`, `shield_*`, `pdf_*`, `release_*`, `workspace_*`, `resources_*`, `shared_*`).
 mod cleaner;
 mod pdf;
 mod release;
+mod resources;
 mod shared;
 mod shield;
 mod workspace;
@@ -73,6 +74,9 @@ pub fn run() {
             shared::shared_open_system_settings,
             shared::shared_copy_text,
             shared::shared_get_prefs,
+            resources::resources_status,
+            resources::resources_configure,
+            resources::resources_requested,
             shared::shared_set_prefs,
             cleaner::cleaner_get_disk_overview,
             cleaner::cleaner_start_scan,

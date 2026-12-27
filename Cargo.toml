@@ -6,6 +6,7 @@ members = [
     "crates/pdf-engine",
     "crates/release-core",
     "crates/workspace-core",
+    "crates/resource-core",
     "src-tauri",
 ]
 
